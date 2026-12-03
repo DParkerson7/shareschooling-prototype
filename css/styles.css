@@ -627,4 +627,58 @@ legend { font-weight: 600; padding: 0; margin-bottom: 0.25rem; }
   font-family: var(--font-heading); padding: 1rem; box-shadow: var(--shadow); margin-bottom: 1rem;
 }
 
+/* ---------- Blog ---------- */
+.blog-list {
+  list-style: none; margin: 1.5rem 0 0; padding: 0;
+  display: grid; gap: 1rem; max-width: 46rem;
+}
+.blog-card {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1rem 1.15rem 1.15rem;
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.blog-card:hover, .blog-card:focus-within { border-color: var(--color-primary); }
+.blog-cover {
+  width: 100%; aspect-ratio: 16 / 8; object-fit: cover;
+  border-radius: var(--radius-small); margin-bottom: 0.25rem;
+}
+.blog-date {
+  margin: 0; color: var(--color-primary); font-weight: 700;
+  font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.blog-card h2 { margin: 0; font-size: clamp(1.28rem, 2.6vw, 1.6rem); }
+.blog-card h2 a { color: var(--color-text); text-decoration: none; }
+.blog-card h2 a:hover { color: var(--color-primary); }
+.blog-card .excerpt { margin: 0; }
+.blog-more { margin: 0.2rem 0 0; font-weight: 700; }
+.blog-post { max-width: 40rem; }
+.blog-kicker { margin: 0 0 0.8rem; font-weight: 700; }
+.blog-byline {
+  margin: 0 0 1.5rem; color: var(--color-text-muted);
+  padding-bottom: 0.75rem; border-bottom: 3px solid var(--color-accent);
+}
+.blog-body { font-size: 1.125rem; line-height: 1.75; }
+.blog-body h2 { margin-top: 1.6em; }
+.blog-body h3 { margin-top: 1.35em; }
+.blog-body ul, .blog-body ol { margin: 0 0 1.1em; padding-left: 1.25rem; }
+.blog-body li { margin: 0.3em 0; }
+.blog-body blockquote {
+  margin: 0 0 1.25rem; padding: 0.8rem 1rem;
+  background: var(--color-surface); border-left: 4px solid var(--color-accent);
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+}
+.blog-body blockquote p:last-child { margin-bottom: 0; }
+.blog-body img { border-radius: var(--radius); margin: 0 0 1.1rem; }
+.blog-body code {
+  font-size: 0.9em; background: var(--color-surface-alt);
+  padding: 0.1em 0.35em; border-radius: 4px;
+}
+.video-embed { margin: 0 0 1.35rem; }
+.video-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: var(--color-banner-bg); border-radius: var(--radius); overflow: hidden;
+}
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-embed figcaption { margin-top: 0.45rem; font-size: 0.95rem; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
