@@ -7,7 +7,8 @@ to data/ or templates/:
 Reads:   data/listings.json, data/map.json, data/site.json, templates/pages/*.html
 Writes:  index.html, the other top-level pages, one folder per state
          (tn/, ms/, al/ ...), listing/, data/county-routes.json,
-         data/places.json, sitemap.xml
+         data/places.json, sitemap.xml.
+         Also rebuilds the blog from posts/ by calling tools/build_blog.py.
 
 Uses only the Python standard library. GitHub Pages serves the output as-is,
 so commit the generated files along with your data changes.
@@ -35,6 +36,7 @@ NAV = [
     ("index.html", "Find local help"),
     ("online.html", "Online options"),
     ("about.html", "About"),
+    ("blog/index.html", "Blog"),
     ("book.html", "The Book"),
     ("list-your-resource.html", "List your co-op or tutor"),
     ("contact.html", "Contact"),
@@ -986,7 +988,10 @@ def page(path, title, desc, body, state_code=None, county_name="", extra_head=""
     url_path = path[:-len("index.html")] if path.endswith("index.html") else path
     canonical = BASE + url_path
     CURRENT_ATTR = ' aria-current="page"'
-    current = path if depth == 0 else ("index.html" if depth else path)
+    if path.startswith("blog/"):
+        current = "blog/index.html"
+    else:
+        current = path if depth == 0 else ("index.html" if depth else path)
     links = list(NAV)
     if show_community():
         extras = []
@@ -1698,6 +1703,9 @@ def main():
             "category": listing["category"],
         })
     (ROOT / "data" / "community-catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
+
+    import build_blog
+    build_blog.add_pages()
 
     for path, doc in PAGES:
         out = ROOT / path
